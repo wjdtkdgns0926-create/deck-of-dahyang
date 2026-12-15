@@ -1,0 +1,99 @@
+/* ===== 과제 8: 공개/비공개 경계와 비밀 덱 (1번 style.css는 건드리지 않음) ===== */
+#deck-secret [hidden], .secret-off[hidden] { display: none !important; }
+.nav-secret { border: 1px dashed var(--line); border-radius: 999px; padding: 2px 10px; }
+
+.boundary {
+  margin-top: 56px;
+  background: repeating-linear-gradient(-45deg, #3fae8c 0 14px, var(--table) 14px 28px);
+  padding: 10px 0;
+}
+.boundary-inner { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; }
+.boundary-inner span {
+  background: var(--table); color: var(--text); font-weight: 800; font-size: 14px;
+  padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line);
+}
+.boundary-private { background: var(--parch) !important; color: var(--ink) !important; }
+
+.deck-s { --teal: #3fae8c; --teal-dark: #1d6b54; padding-bottom: 60px; }
+.deck-s .deck-icon { color: var(--teal); }
+.secret-lead { color: var(--muted); margin-bottom: 14px; max-width: 760px; }
+.secret-lead strong { color: var(--text); }
+.secret-msg { min-height: 1.6em; margin-bottom: 12px; font-weight: 700; }
+.secret-msg.err { color: #ffb4a8; }
+.secret-msg.ok { color: #7fe0bf; }
+.secret-off { background: var(--table-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; color: var(--muted); }
+.secret-off a { color: var(--gold); }
+
+/* 잠긴 카드 뒷면 */
+.secret-backs { grid-template-columns: repeat(3, minmax(0, 160px)); margin-bottom: 22px; }
+.card-back {
+  display: grid; place-items: center; min-height: 200px; border-radius: var(--radius);
+  border: 4px solid var(--teal);
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.06) 0 10px, transparent 10px 20px),
+    linear-gradient(180deg, #1d6b54, #123f33);
+  font-size: 40px; box-shadow: 0 8px 18px rgba(0,0,0,0.35);
+}
+
+.secret-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pk-box {
+  background: var(--table-2); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 20px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start;
+}
+.pk-box h3 { font-size: 19px; font-weight: 900; }
+.pk-box p { color: var(--muted); font-size: 15px; }
+.pk-box label { font-size: 14px; font-weight: 700; }
+.pk-box input, .pk-box select, .pk-box textarea {
+  width: 100%; font: inherit; color: var(--text); background: var(--table);
+  border: 1px solid #4a5370; border-radius: 10px; padding: 10px 12px;
+}
+.pk-box textarea { resize: vertical; }
+.pk-box .btn-gold { border: 0; font: inherit; font-weight: 800; cursor: pointer; }
+.hint { color: var(--muted); font-size: 13px; font-weight: 400; }
+
+.pk-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.btn-ghost {
+  font: inherit; font-weight: 800; padding: 10px 18px; border-radius: 999px; cursor: pointer;
+  background: transparent; color: var(--text); border: 2px solid var(--muted);
+}
+.btn-ghost:hover { border-color: var(--text); }
+.pk-sub { font-size: 20px; font-weight: 900; margin: 28px 0 12px; }
+
+/* 펼친 비밀 카드: 공개 카드와 같은 종이 카드, 테두리만 청록 */
+.secret-hand { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); margin-bottom: 18px; }
+.secret-card {
+  --edge: var(--teal); --edge-dark: var(--teal-dark);
+  position: relative; display: flex; flex-direction: column; height: 100%; min-height: 220px;
+  padding: 12px 12px 14px; border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--parch), var(--parch-2));
+  border: 4px solid var(--edge); color: var(--ink);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.35);
+}
+.secret-card .card-text { white-space: pre-wrap; flex: 1; }
+.secret-card .card-del {
+  align-self: flex-start; margin-top: 10px; font: inherit; font-size: 13px; font-weight: 700;
+  padding: 4px 12px; border-radius: 999px; cursor: pointer;
+  background: transparent; color: #8a2b1f; border: 1px solid #b56a5d;
+}
+.pk-empty { color: var(--muted); }
+
+.pk-keys { display: grid; gap: 12px; margin: 12px 0 16px; }
+.pk-keys li { background: var(--table-2); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.pk-keys h4 { margin: 0; font-size: 16px; }
+.pk-keys .meta { color: var(--muted); font-size: 14px; margin-top: 4px; }
+.pk-row-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
+.pk-row-actions input { font: inherit; color: var(--text); background: var(--table); border: 1px solid #4a5370; border-radius: 8px; padding: 6px 10px; }
+.btn-small {
+  font: inherit; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+  background: transparent; color: var(--text); border: 1px solid #6a7390;
+}
+.btn-small:hover { border-color: var(--text); }
+.btn-small.danger { color: #ffb4a8; border-color: #8a4a40; }
+.btn-small:disabled { opacity: 0.6; cursor: not-allowed; }
+.pk-add { margin-top: 4px; }
+
+@media (max-width: 760px) {
+  .secret-grid { grid-template-columns: 1fr; }
+  .secret-backs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .card-back { min-height: 140px; font-size: 30px; }
+}
